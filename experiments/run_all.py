@@ -1,6 +1,6 @@
 """Run every experiment in the README and write results/results.json + results/tables.md.
 
-    python experiments/run_all.py            # full run (100 repeats, ~15 min on a laptop)
+    python experiments/run_all.py            # full run (100 repeats, ~25 min on a laptop)
     python experiments/run_all.py --quick    # 10 repeats, for a smoke test
 """
 from __future__ import annotations

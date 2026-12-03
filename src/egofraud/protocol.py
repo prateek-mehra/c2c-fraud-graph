@@ -36,15 +36,22 @@ def tune_rf(X, y, seed=0):
     rng = np.random.default_rng(seed)
     Xtr, _, ytr, _ = train_test_split(X, y, test_size=0.25, stratify=y, random_state=seed)
     Xb, yb = undersample(Xtr, ytr, rng)
-    gs = GridSearchCV(RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=-1),
-                      grid, scoring="roc_auc", cv=10, n_jobs=1)
+    gs = GridSearchCV(RandomForestClassifier(n_estimators=300, random_state=0, n_jobs=1),
+                      grid, scoring="roc_auc", cv=10, n_jobs=-1)
     gs.fit(Xb, yb)
-    return gs.best_estimator_, gs.best_params_
+    return gs.best_estimator_.set_params(n_jobs=-1), gs.best_params_
+
+
+def precision_at_frac(y, p, frac=0.10):
+    """Share of true fraud among the top `frac` highest-scored users: what a review
+    team with capacity for 10% of accounts would actually catch."""
+    k = max(1, int(round(len(y) * frac)))
+    return float(y[np.argsort(-p)[:k]].mean())
 
 
 def evaluate(model, X: pd.DataFrame, y: pd.Series, repeats=100, importance=False, seed=0):
     rng = np.random.default_rng(seed)
-    roc, pr, imps = [], [], []
+    roc, pr, top, imps = [], [], [], []
     for r in range(repeats):
         Xtr, Xte, ytr, yte = train_test_split(X, y, test_size=0.25, stratify=y, random_state=seed + r)
         Xb, yb = undersample(Xtr, ytr, rng)
@@ -52,12 +59,13 @@ def evaluate(model, X: pd.DataFrame, y: pd.Series, repeats=100, importance=False
         p = m.predict_proba(Xte)[:, 1]
         roc.append(roc_auc_score(yte, p))
         pr.append(average_precision_score(yte, p))
+        top.append(precision_at_frac(yte.to_numpy(), p))
         if importance:
             pi = permutation_importance(m, Xte, yte, scoring="roc_auc", n_repeats=10, random_state=r, n_jobs=-1)
             imps.append(pi.importances_mean)
     out = dict(roc_mean=float(np.mean(roc)), roc_sd=float(np.std(roc)),
                pr_mean=float(np.mean(pr)), pr_sd=float(np.std(pr)),
-               pos=int(y.sum()), neg=int((y == 0).sum()), prevalence=float(y.mean()))
+               p_at_10=float(np.mean(top)), pos=int(y.sum()), neg=int((y == 0).sum()), prevalence=float(y.mean()))
     if importance:
         out["importance"] = dict(zip(X.columns, np.mean(imps, axis=0).round(4).tolist()))
     return out

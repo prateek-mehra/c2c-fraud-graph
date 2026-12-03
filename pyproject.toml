@@ -1,0 +1,13 @@
+[project]
+name = "egofraud"
+version = "0.1.0"
+description = "Reproduction of Kodate et al. (2020): detecting problematic users from local transaction-network features"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.2", "numpy>=1.26", "pandas>=2.1", "scikit-learn>=1.4", "matplotlib>=3.8"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]

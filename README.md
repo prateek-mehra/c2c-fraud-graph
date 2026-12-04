@@ -113,4 +113,13 @@ docs/             distribution plots
 - The temporal test sets are small (706 OTC users, 475 Alpha users), so those AUCs vary by about ±0.04–0.06.
 - Hyper-parameters tuned on the 12-feature random split are reused for the temporal, extra-feature and k ≥ 2 runs.
 
+## Future prospects
+
+1. **Separate label leakage from drift over time.** Rerun the random split with the label-defining ratings removed from the graph. Comparing that with the temporal split shows how much of the drop from 0.866 to 0.687 is leakage and how much is drift. Repeat the temporal split at several cutoffs to narrow the ±0.04–0.06 spread.
+2. **GNN baseline.** Train GraphSAGE or GAT (PyTorch Geometric) on the same temporal split. Test whether the full graph beats the 12 ego-network features, and at what cost in memory, latency and handling of new users.
+3. **Metrics a fraud team would use.** Report precision at a fixed review-queue size (for example 50 users a day), calibration plots, and a decision threshold chosen from the costs of false positives and false negatives.
+4. **Cold start.** Break AUC down by number of ratings received, since new accounts are where fraud is hardest to catch.
+5. **Adversarial test.** Simulate collusion rings that rate each other positively and measure which features break first.
+6. **Write-up.** "The paper reports up to 0.98 AUC; on a temporal split I get 0.69. Here's why."
+
 Data: [SNAP](https://snap.stanford.edu/data/) Bitcoin OTC and Alpha networks. S. Kumar, F. Spezzano, V.S. Subrahmanian, C. Faloutsos, *Edge Weight Prediction in Weighted Signed Networks*, ICDM 2016.

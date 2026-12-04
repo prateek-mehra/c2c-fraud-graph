@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1156 520" width="1156" height="520" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6B6F80"/>
+    </marker>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#1C2541"/>
+    </marker>
+    <style>
+      .t  { font-size: 16px; font-weight: 700; }
+      .d  { font-size: 13.5px; }
+      .s  { font-size: 12px; }
+      .lane { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; fill: #8A6A2E; }
+      .note { font-size: 13px; fill: #4A4F63; font-style: italic; }
+      .data rect.b { fill: #1C2541; stroke: #1C2541; }
+      .data text { fill: #FDF8EF; }
+      .data .pill { fill: #2E3A5C; stroke: #8FA0C8; }
+      .data text.pt { fill: #DCE3F5; }
+      .step rect.b { fill: #FBEBCD; stroke: #B7873C; }
+      .step text { fill: #1C2541; }
+      .check rect.b { fill: #E6EEF8; stroke: #6F8FBF; }
+      .check text { fill: #1C2541; }
+      .check text.r { font-weight: 700; fill: #2F5A9A; }
+      .pill { fill: #FFFFFF; stroke: #B7873C; }
+      text.pt { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #7A5418; }
+      .ln { stroke: #6B6F80; stroke-width: 2; fill: none; }
+      .e  { stroke: #1C2541; stroke-width: 1.6; fill: none; }
+      .tri { stroke: #C0392B; stroke-width: 2.2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1156" height="520" rx="14" fill="#FDF8EF"/>
+
+  <!-- ===== Lane 1: the pipeline ===== -->
+  <text class="lane" x="24" y="40">THE PIPELINE (THE PAPER'S METHOD)</text>
+
+  <g class="data">
+    <rect class="b" x="20" y="56" width="180" height="224" rx="10"/>
+    <text class="t" x="36" y="84">1 · Trust network</text>
+    <text class="d" x="36" y="110">Bitcoin OTC and Alpha</text>
+    <text class="d" x="36" y="129">users rate the people</text>
+    <text class="d" x="36" y="148">they traded with,</text>
+    <text class="d" x="36" y="167">from −10 to +10.</text>
+    <text class="d" x="36" y="194">One rating stands in</text>
+    <text class="d" x="36" y="213">for one trade.</text>
+    <rect class="pill" x="36" y="248" width="104" height="18" rx="9"/>
+    <text class="pt" x="88" y="261" text-anchor="middle">SNAP csv.gz</text>
+  </g>
+
+  <g class="step">
+    <rect class="b" x="234" y="56" width="180" height="224" rx="10"/>
+    <text class="t" x="250" y="84">2 · Label users</text>
+    <text class="d" x="250" y="110">From the ratings each</text>
+    <text class="d" x="250" y="129">user received:</text>
+    <text class="d" x="250" y="155">average below 0</text>
+    <text class="d" x="250" y="174" font-weight="700">→ fraudulent</text>
+    <text class="d" x="250" y="198">every rating above 0</text>
+    <text class="d" x="250" y="217" font-weight="700">→ normal</text>
+    <text class="s" x="250" y="238" style="fill:#4A4F63">Only this step sees the signs.</text>
+    <rect class="pill" x="250" y="248" width="94" height="18" rx="9"/>
+    <text class="pt" x="297" y="261" text-anchor="middle">data.py</text>
+  </g>
+
+  <g class="step">
+    <rect class="b" x="448" y="56" width="260" height="224" rx="10"/>
+    <text class="t" x="464" y="84">3 · Zoom into each user</text>
+    <text class="d" x="464" y="110">Keep only the user, their partners</text>
+    <text class="d" x="464" y="129">and links between partners.</text>
+    <!-- ego network sketch -->
+    <path class="e" d="M528 156 L566 176" marker-start="url(#g)" marker-end="url(#g)"/>
+    <path class="e" d="M590 190 L628 208" marker-end="url(#g)"/>
+    <path class="e" d="M632 158 L592 177" marker-end="url(#g)"/>
+    <path class="e" d="M530 208 L567 191" marker-end="url(#g)"/>
+    <path class="tri" d="M640 160 L640 202"/>
+    <path class="tri" d="M632 158 L592 177"/>
+    <path class="tri" d="M590 190 L628 208"/>
+    <circle cx="578" cy="184" r="11" fill="#1C2541"/>
+    <text class="s" x="578" y="188" text-anchor="middle" style="fill:#FDF8EF" font-weight="700">u</text>
+    <circle cx="520" cy="152" r="8" fill="#FFFFFF" stroke="#1C2541" stroke-width="1.6"/>
+    <circle cx="520" cy="212" r="8" fill="#FFFFFF" stroke="#1C2541" stroke-width="1.6"/>
+    <circle cx="640" cy="152" r="8" fill="#FFFFFF" stroke="#1C2541" stroke-width="1.6"/>
+    <circle cx="640" cy="212" r="8" fill="#FFFFFF" stroke="#1C2541" stroke-width="1.6"/>
+    <text class="s" x="652" y="186" style="fill:#C0392B">triangle</text>
+    <text class="s" x="470" y="146" style="fill:#4A4F63">mutual</text>
+    <text class="s" x="464" y="238" fill="#1C2541">→ 12 numbers per user, e.g. how many</text>
+    <text class="s" x="464" y="253" fill="#1C2541">partners rated back (s/k)</text>
+    <rect class="pill" x="606" y="258" width="92" height="18" rx="9"/>
+    <text class="pt" x="652" y="271" text-anchor="middle">features.py</text>
+  </g>
+
+  <g class="step">
+    <rect class="b" x="742" y="56" width="190" height="224" rx="10"/>
+    <text class="t" x="758" y="84">4 · Random forest</text>
+    <text class="d" x="758" y="110">300 trees. Train on a</text>
+    <text class="d" x="758" y="129">balanced sample of</text>
+    <text class="d" x="758" y="148">users, test on held-out</text>
+    <text class="d" x="758" y="167">users at the real</text>
+    <text class="d" x="758" y="186">fraud rate.</text>
+    <text class="d" x="758" y="212">Repeat on 100</text>
+    <text class="d" x="758" y="231">random splits.</text>
+    <rect class="pill" x="758" y="248" width="94" height="18" rx="9"/>
+    <text class="pt" x="805" y="261" text-anchor="middle">protocol.py</text>
+  </g>
+
+  <g class="data">
+    <rect class="b" x="966" y="56" width="170" height="224" rx="10"/>
+    <text class="t" x="982" y="84">5 · Scores</text>
+    <text class="d" x="982" y="110">ROC AUC, PR AUC</text>
+    <text class="d" x="982" y="129">and precision in the</text>
+    <text class="d" x="982" y="148">top 10% flagged.</text>
+    <text class="d" x="982" y="174">Which features</text>
+    <text class="d" x="982" y="193">matter most.</text>
+    <rect class="pill" x="982" y="248" width="94" height="18" rx="9"/>
+    <text class="pt" x="1029" y="261" text-anchor="middle">results/</text>
+  </g>
+
+  <path class="ln" d="M202 168 H230" marker-end="url(#a)"/>
+  <path class="ln" d="M416 168 H444" marker-end="url(#a)"/>
+  <path class="ln" d="M710 168 H738" marker-end="url(#a)"/>
+  <path class="ln" d="M934 168 H962" marker-end="url(#a)"/>
+
+  <!-- ===== Lane 2: checks ===== -->
+  <text class="lane" x="24" y="324">CHECKS ADDED ON TOP OF THE PAPER</text>
+  <text class="note" x="300" y="324">same pipeline, one thing changed each time · ROC AUC on OTC unless noted</text>
+
+  <g class="check">
+    <rect class="b" x="20" y="340" width="255" height="124" rx="10"/>
+    <text class="t" x="36" y="368">Past → future</text>
+    <text class="d" x="36" y="393">Graph from the first 60% of</text>
+    <text class="d" x="36" y="412">ratings, labels from later ones.</text>
+    <text class="d r" x="36" y="444">0.866 → 0.687</text>
+  </g>
+
+  <g class="check">
+    <rect class="b" x="305" y="340" width="255" height="124" rx="10"/>
+    <text class="t" x="321" y="368">Other platform</text>
+    <text class="d" x="321" y="393">Train on OTC, test on Alpha,</text>
+    <text class="d" x="321" y="412">and the other way round.</text>
+    <text class="d r" x="321" y="444">0.874 and 0.861</text>
+  </g>
+
+  <g class="check">
+    <rect class="b" x="590" y="340" width="255" height="124" rx="10"/>
+    <text class="t" x="606" y="368">Simpler models</text>
+    <text class="d" x="606" y="393">Raw degrees only, logistic</text>
+    <text class="d" x="606" y="412">regression, gradient boosting.</text>
+    <text class="d r" x="606" y="444">0.838 · 0.855 · 0.855 vs 0.866</text>
+  </g>
+
+  <g class="check">
+    <rect class="b" x="875" y="340" width="261" height="124" rx="10"/>
+    <text class="t" x="891" y="368">Extra features</text>
+    <text class="d" x="891" y="393">Neighbour degrees and account</text>
+    <text class="d" x="891" y="412">timing, on the past → future split.</text>
+    <text class="d r" x="891" y="444">0.687 → 0.704</text>
+  </g>
+
+  <!-- legend -->
+  <rect x="20" y="486" width="14" height="14" rx="3" fill="#1C2541"/>
+  <text class="d" x="42" y="498" fill="#1C2541">data in / results out</text>
+  <rect x="200" y="486" width="14" height="14" rx="3" fill="#FBEBCD" stroke="#B7873C"/>
+  <text class="d" x="222" y="498" fill="#1C2541">step from the paper</text>
+  <rect x="370" y="486" width="14" height="14" rx="3" fill="#E6EEF8" stroke="#6F8FBF"/>
+  <text class="d" x="392" y="498" fill="#1C2541">experiment added here</text>
+  <rect x="582" y="486" width="92" height="18" rx="9" fill="#FFFFFF" stroke="#B7873C"/>
+  <text class="pt" x="628" y="499" text-anchor="middle">features.py</text>
+  <text class="d" x="684" y="498" fill="#1C2541">where it lives in the code</text>
+</svg>

@@ -20,28 +20,11 @@ The paper's pattern holds: `s/k` is the most important feature, and dropping the
 
 ## High-level design
 
-```mermaid
-flowchart TD
-    RAW[(SNAP csv<br/>rater, ratee, score, time)] --> LOAD[data.load]
-    LOAD --> LAB[label_users<br/>sign of ratings received]
-    LOAD --> G[build_graph<br/>unsigned DiGraph, weight = count]
-    G --> IX[node_indices<br/>8 local indices per user]
-    IX --> F12[to_features<br/>12 paper features, -1 if undefined]
-    G --> EX[extra_features<br/>neighbour degree + account timing]
-    LOAD --> EX
-    LAB --> P
-    F12 --> P[protocol.evaluate<br/>stratified 75/25 split<br/>under-sample normals in train only<br/>RF paper model or baselines<br/>x100 repeats]
-    EX --> P
-    F12 --> TR[protocol.fit_eval_fixed<br/>train on one platform, test on the other]
-    P --> M[ROC AUC, PR AUC, precision at top 10%<br/>permutation importance]
-    TR --> M
-    M --> OUT[(results/tables.md<br/>results/results.json)]
-    LOAD -. temporal split .-> T[ratings before cutoff -> graph<br/>ratings after cutoff -> label]
-    T --> G
-    T --> LAB
-```
+<p align="center">
+  <img src="docs/how-it-works.svg" width="100%" alt="How egofraud works. 1: Bitcoin OTC and Alpha users rate the people they traded with, and one rating stands in for one trade. 2: users whose received ratings average below zero are labelled fraudulent, and users whose received ratings are all positive are labelled normal; only this step sees the rating signs. 3: for each user, keep only their ego network (the user, their partners and the links between partners) and compute 12 numbers, such as how many partners rated back. 4: a 300-tree random forest is trained on a balanced sample and tested on held-out users, repeated on 100 random splits. 5: ROC AUC, PR AUC, precision in the top 10% and feature importance. Checks added on top of the paper: past to future split (0.866 to 0.687), other platform (0.874 and 0.861), simpler models (0.838, 0.855, 0.855 vs 0.866), and extra features on the past to future split (0.687 to 0.704).">
+</p>
 
-Rating signs are used only for labels. The features see an unsigned graph, just as the paper's features see transactions without knowing which ones were problematic. The random forest (300 trees) is tuned once per dataset, with a 10-fold grid search on the 12-feature random split. Every other experiment reuses those settings.
+The features never see a rating's sign, just as the paper's features see trades without knowing which ones were problematic. The forest is tuned once per dataset, with a 10-fold grid search on the 12-feature random split. Every other experiment reuses those settings.
 
 ### Mapping the paper onto the Bitcoin data
 
